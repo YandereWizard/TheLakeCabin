@@ -1,0 +1,45 @@
+{
+  "id": "d1_afternoon_wxmn",
+  "station": "WXMN",
+  "day": 1,
+  "slots": [
+    "afternoon"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "announcer",
+      "text": "WXMN Holt, 92-3 The Pine.",
+      "voice_note": "Legal ID, recorded.",
+      "duration": 2.4
+    },
+    {
+      "id": "02",
+      "speaker": "mike",
+      "text": "Afternoon on The Pine. Mike's gone to stare at a sandwich. You're in the good hands of a stack of records and a board-op who will not talk to you.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 5.2
+    },
+    {
+      "id": "03",
+      "speaker": "lina",
+      "text": "I might.",
+      "voice_note": "Close to the mic, dry, younger, not performing.",
+      "duration": 1.4
+    },
+    {
+      "id": "04",
+      "speaker": "mike",
+      "text": "She might. If the fire hall needs dessert for Friday, Jan says bars, not store cookies. That's the news that matters.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 5.0
+    },
+    {
+      "id": "05",
+      "speaker": "ad_spot",
+      "text": "Mesabi Fleet and Farm. Batteries, feed, and the wrench you will lose anyway. Ask for Dale. Dale is out. Ask for Dale's clipboard.",
+      "voice_note": "Slightly too cheerful, small-market bright.",
+      "duration": 5.2
+    }
+  ]
+}

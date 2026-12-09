@@ -1,0 +1,144 @@
+{
+	"loops": {
+		"cabin_tone": {
+			"stream": "res://audio/ambient/loops/cabin_tone.ogg",
+			"volume_db": -18,
+			"bus": "Ambience"
+		},
+		"stove_crackle": {
+			"stream": "res://audio/ambient/loops/stove_crackle.ogg",
+			"volume_db": -9,
+			"bus": "Stove",
+			"spatial": {
+				"hotspot": "wood_stove",
+				"room": "living_room",
+				"near_db": 2,
+				"far_db": -6,
+				"offscreen_db": -12
+			}
+		},
+		"wind_day": {
+			"stream": "res://audio/ambient/loops/wind_day.ogg",
+			"volume_db": -20,
+			"bus": "Window",
+			"spatial": {
+				"hotspot": "window",
+				"near_db": 0,
+				"far_db": -5,
+				"offscreen_db": -10
+			}
+		},
+		"wind_night": {
+			"stream": "res://audio/ambient/loops/wind_night.ogg",
+			"volume_db": -14,
+			"bus": "Window",
+			"spatial": {
+				"hotspot": "window",
+				"near_db": 1,
+				"far_db": -4,
+				"offscreen_db": -9
+			}
+		},
+		"wind_late": {
+			"stream": "res://audio/ambient/loops/wind_night.ogg",
+			"volume_db": -10,
+			"bus": "Window",
+			"spatial": {
+				"hotspot": "window",
+				"near_db": 3,
+				"far_db": -2,
+				"offscreen_db": -7
+			}
+		},
+		"lake": {
+			"stream": "res://audio/ambient/loops/lake_lapping.ogg",
+			"volume_db": -16,
+			"bus": "Window",
+			"spatial": {
+				"hotspot": "window",
+				"near_db": 0,
+				"far_db": -6,
+				"offscreen_db": -12
+			}
+		},
+		"insects": {
+			"stream": "res://audio/ambient/loops/night_insects.ogg",
+			"volume_db": -15,
+			"bus": "Window",
+			"spatial": {
+				"hotspot": "window",
+				"near_db": -1,
+				"far_db": -7,
+				"offscreen_db": -12
+			}
+		}
+	},
+	"oneshots": {
+		"creaks": {
+			"pool": [
+				"res://audio/ambient/oneshots/creak_1.ogg",
+				"res://audio/ambient/oneshots/creak_2.ogg",
+				"res://audio/ambient/oneshots/creak_3.ogg",
+				"res://audio/ambient/oneshots/settle_1.ogg"
+			],
+			"min_s": 11,
+			"max_s": 26,
+			"volume_db": -16,
+			"bus": "Ambience"
+		},
+		"birds": {
+			"pool": [
+				"res://audio/ambient/oneshots/bird_1.ogg",
+				"res://audio/ambient/oneshots/bird_2.ogg",
+				"res://audio/ambient/oneshots/bird_3.ogg"
+			],
+			"min_s": 8,
+			"max_s": 22,
+			"volume_db": -18,
+			"bus": "Window"
+		},
+		"loon_day": {
+			"pool": [
+				"res://audio/ambient/oneshots/loon_1.ogg",
+				"res://audio/ambient/oneshots/loon_2.ogg"
+			],
+			"min_s": 28,
+			"max_s": 70,
+			"volume_db": -20,
+			"chance": 0.75,
+			"bus": "Window"
+		},
+		"loon_rare": {
+			"pool": [
+				"res://audio/ambient/oneshots/loon_1.ogg",
+				"res://audio/ambient/oneshots/loon_2.ogg"
+			],
+			"min_s": 45,
+			"max_s": 110,
+			"volume_db": -24,
+			"chance": 0.4,
+			"bus": "Window"
+		},
+		"unsettling": {
+			"pool": [
+				"res://audio/ambient/oneshots/unsettling_1.ogg",
+				"res://audio/ambient/oneshots/unsettling_2.ogg"
+			],
+			"min_s": 90,
+			"max_s": 210,
+			"volume_db": -28,
+			"chance": 0.35,
+			"bus": "Ambience"
+		},
+		"board_rattle": {
+			"pool": [
+				"res://audio/ambient/oneshots/board_rattle_1.ogg",
+				"res://audio/ambient/oneshots/board_rattle_2.ogg"
+			],
+			"min_s": 14,
+			"max_s": 36,
+			"volume_db": -12,
+			"bus": "Ambience"
+		}
+	}
+}

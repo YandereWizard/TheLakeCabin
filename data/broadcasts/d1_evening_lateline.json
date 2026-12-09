@@ -1,0 +1,46 @@
+{
+  "id": "d1_evening_lateline",
+  "station": "LATELINE",
+  "day": 1,
+  "slots": [
+    "evening",
+    "night"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "roy",
+      "text": "Late Line. Roy Kessler. You're on if you can be kind for three minutes. That's the whole show.",
+      "voice_note": "Tired tenor, night coffee, lets silence sit.",
+      "duration": 4.6
+    },
+    {
+      "id": "02",
+      "speaker": "jan",
+      "text": "Roy? It's Jan in Two Harbors. I just wanted the fire hall supper on the air again because people pretend they didn't hear it. And tell Mike the cream lid is a health issue.",
+      "voice_note": "60s, bright, church calendar brain.",
+      "duration": 6.4
+    },
+    {
+      "id": "03",
+      "speaker": "roy",
+      "text": "I'll put it in the log, Jan. Anyone else: roads, ice, the thing on the news, your dog. Tom, I see you blinking.",
+      "voice_note": "Tired tenor, night coffee, lets silence sit.",
+      "duration": 5.0
+    },
+    {
+      "id": "04",
+      "speaker": "tom",
+      "text": "Tell Chip 'decorative' is going on a shirt. Black Spruce had slush on the east cut this morning. Pretty. Stupid. I'm staying on my porch like a person with a brain.",
+      "voice_note": "Slow, amused, knows ice.",
+      "duration": 6.6
+    },
+    {
+      "id": "05",
+      "speaker": "roy",
+      "text": "A rare condition. Ruth, you there? … We'll try Ruth later. Here's a hymn the automation likes, and then I'll be here. I'm always here.",
+      "voice_note": "Tired tenor, night coffee, lets silence sit.",
+      "duration": 6.0
+    }
+  ]
+}

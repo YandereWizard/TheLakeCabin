@@ -1,0 +1,48 @@
+{
+  "eggs_and_bacon": {
+    "name": "Eggs & Bacon",
+    "station": "skillet",
+    "ingredients": [
+      "eggs",
+      "bacon"
+    ],
+    "hunger": 38,
+    "morale": 10,
+    "warmth": 4,
+    "smell": "The cabin smells like a diner that hasn't closed."
+  },
+  "beans_and_potatoes": {
+    "name": "Beans & Potatoes",
+    "station": "pot",
+    "ingredients": [
+      "beans",
+      "potato"
+    ],
+    "hunger": 42,
+    "morale": 6,
+    "warmth": 8,
+    "smell": "Starch and patience."
+  },
+  "fried_walleye": {
+    "name": "Fried Walleye",
+    "station": "skillet",
+    "ingredients": [
+      "walleye"
+    ],
+    "hunger": 36,
+    "morale": 14,
+    "warmth": 3,
+    "smell": "Lake and butter. You almost smile."
+  },
+  "coffee": {
+    "name": "Coffee",
+    "station": "pot",
+    "ingredients": [
+      "coffee_grounds"
+    ],
+    "hunger": 6,
+    "morale": 12,
+    "warmth": 10,
+    "smell": "Bitter and kind."
+  }
+}

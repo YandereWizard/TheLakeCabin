@@ -1,0 +1,24 @@
+{
+  "id": "d7_morning_wxmn",
+  "station": "WXMN",
+  "day": 7,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "eas",
+      "text": "The Minnesota Department of Health has issued an advisory. Non-essential travel is discouraged.",
+      "voice_note": "Legal dead.",
+      "duration": 5.0
+    },
+    {
+      "id": "02",
+      "speaker": "mike",
+      "text": "92-3 The Pine. The fire hall bingo is off. The school concert is off. The pancake people did a good thing and now they should sit down. I'll be here in the morning. I will.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 7.2
+    }
+  ]
+}

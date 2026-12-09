@@ -1,0 +1,102 @@
+{
+  "eggs": {
+    "name": "Eggs",
+    "ingredient": true,
+    "cook_time": 6.0,
+    "icon": "res://art/items/eggs.png",
+    "examine": "A carton. Still cold from the ride up.",
+    "colors": {
+      "raw": "#F4E4C1",
+      "cooked": "#E7C04A",
+      "burnt": "#3A2414"
+    }
+  },
+  "bacon": {
+    "name": "Bacon",
+    "ingredient": true,
+    "cook_time": 7.0,
+    "icon": "res://art/items/bacon.png",
+    "examine": "Thick-cut. You told yourself it was for morale.",
+    "colors": {
+      "raw": "#E8A09A",
+      "cooked": "#C45A32",
+      "burnt": "#2B1810"
+    }
+  },
+  "beans": {
+    "name": "Beans",
+    "ingredient": true,
+    "cook_time": 8.0,
+    "icon": "res://art/items/beans.png",
+    "examine": "A dented can. The label still wants to be cheerful.",
+    "colors": {
+      "raw": "#8B5A2B",
+      "cooked": "#6B3B16",
+      "burnt": "#1A1008"
+    }
+  },
+  "potato": {
+    "name": "Potato",
+    "ingredient": true,
+    "cook_time": 8.5,
+    "icon": "res://art/items/potato.png",
+    "examine": "Dirt still in the eyes. Holt Co-op.",
+    "colors": {
+      "raw": "#D8C48A",
+      "cooked": "#E0B24A",
+      "burnt": "#2A1C10"
+    }
+  },
+  "walleye": {
+    "name": "Walleye",
+    "ingredient": true,
+    "cook_time": 7.5,
+    "icon": "res://art/items/walleye.png",
+    "examine": "A fillet from yesterday's luck. Eat it while it's still a story.",
+    "colors": {
+      "raw": "#E8D8C8",
+      "cooked": "#D4A056",
+      "burnt": "#24180E"
+    }
+  },
+  "coffee_grounds": {
+    "name": "Coffee",
+    "ingredient": true,
+    "cook_time": 5.0,
+    "icon": "res://art/items/coffee_grounds.png",
+    "examine": "The last decent ritual.",
+    "colors": {
+      "raw": "#5A3A22",
+      "cooked": "#3D2414",
+      "burnt": "#140C08"
+    }
+  },
+  "onion": {
+    "name": "Onion",
+    "ingredient": true,
+    "cook_time": 6.0,
+    "icon": "res://art/items/onion.png",
+    "examine": "It will make you cry before the news does.",
+    "colors": {
+      "raw": "#E8D0A8",
+      "cooked": "#D4A060",
+      "burnt": "#2A1A10"
+    }
+  },
+  "matches": {
+    "name": "Matches",
+    "ingredient": false,
+    "icon": "res://art/items/matches.png",
+    "examine": "Strike-anywhere. You count them like a superstition."
+  },
+  "skillet": {
+    "name": "Skillet",
+    "ingredient": false,
+    "icon": "res://art/items/skillet.png"
+  },
+  "pot": {
+    "name": "Pot",
+    "ingredient": false,
+    "icon": "res://art/items/pot.png"
+  }
+}

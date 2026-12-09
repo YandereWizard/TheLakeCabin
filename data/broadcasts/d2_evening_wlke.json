@@ -1,0 +1,24 @@
+{
+  "id": "d2_evening_wlke",
+  "station": "WLKE",
+  "day": 2,
+  "slots": [
+    "evening"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "diane",
+      "text": "News at six. Three U.S. airports reported screened passengers with symptoms matching the overseas cluster. None in Minnesota. The state health department asked clinics to 'have a look at the PDF.' I have read the PDF. It is a PDF.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 7.6
+    },
+    {
+      "id": "02",
+      "speaker": "diane",
+      "text": "Community: fire hall supper is full, which is a good problem. Church food shelf still wants the cans you were going to use for a recipe you will not make. Diane Hart, 94-7.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 6.2
+    }
+  ]
+}

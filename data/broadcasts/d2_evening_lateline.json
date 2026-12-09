@@ -1,0 +1,53 @@
+{
+  "id": "d2_evening_lateline",
+  "station": "LATELINE",
+  "day": 2,
+  "slots": [
+    "evening",
+    "night"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "roy",
+      "text": "Late Line. Friday. If you went to the supper, drink water. If you didn't, don't lie to Jan.",
+      "voice_note": "Tired tenor, night coffee, lets silence sit.",
+      "duration": 4.4
+    },
+    {
+      "id": "02",
+      "speaker": "jan",
+      "text": "They ran out of sausage, Roy. I said they would.",
+      "voice_note": "60s, bright, church calendar brain.",
+      "duration": 2.8
+    },
+    {
+      "id": "03",
+      "speaker": "ruth",
+      "text": "Roy, it's Ruth in Ely. My sister in Minneapolis says her office sent a memo about 'voluntary remote' next week. That's not a Holt kind of memo. Should she cancel us for Sunday?",
+      "voice_note": "Tight, worried, trying not to be.",
+      "duration": 7.0
+    },
+    {
+      "id": "04",
+      "speaker": "roy",
+      "text": "I'm a man with a light and a phone, Ruth. Diane said low. Low is not nothing. If Sunday is a hug, maybe the hug can wait. I don't like saying that on the radio.",
+      "voice_note": "Tired tenor, night coffee, lets silence sit.",
+      "duration": 6.4
+    },
+    {
+      "id": "05",
+      "speaker": "tom",
+      "text": "Ice on Black Spruce is still a liar. I walked the public access. Pretty. I turned around like I had a mother.",
+      "voice_note": "Slow, amused, knows ice.",
+      "duration": 5.4
+    },
+    {
+      "id": "06",
+      "speaker": "roy",
+      "text": "Good. Callers: keep it neighborly. The national stuff is allowed. The yelling is not.",
+      "voice_note": "Tired tenor, night coffee, lets silence sit.",
+      "duration": 4.6
+    }
+  ]
+}

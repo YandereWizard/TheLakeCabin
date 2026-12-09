@@ -1,0 +1,51 @@
+; Engine configuration file.
+; Godot 4.3 — The Lake Cabin
+config_version=5
+
+[animation]
+compatibility/default_parent_skeleton_in_mesh_instance_3d=false
+
+[application]
+config/name="The Lake Cabin"
+config/description="Atmospheric psychological horror. A cabin on Black Spruce Lake."
+config/version="0.1.0"
+run/main_scene="res://scenes/main_menu/MainMenu.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[audio]
+buses/default_bus_layout="res://default_bus_layout.tres"
+
+[autoload]
+EventBus="*res://scripts/autoload/event_bus.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+TimeManager="*res://scripts/autoload/time_manager.gd"
+InventoryManager="*res://scripts/autoload/inventory_manager.gd"
+ResourceManager="*res://scripts/autoload/resource_manager.gd"
+StoryManager="*res://scripts/autoload/story_manager.gd"
+BroadcastManager="*res://scripts/autoload/broadcast_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
+AmbienceManager="*res://scripts/autoload/ambience_manager.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
+
+[debug]
+file_logging/enable_file_logging=true
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+pause={
+"deadzone": 0.5,
+"events": []
+}
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.07, 0.09, 0.08, 1)

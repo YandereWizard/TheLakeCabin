@@ -1,0 +1,24 @@
+{
+  "id": "d4_morning_wxmn",
+  "station": "WXMN",
+  "day": 4,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "mike",
+      "text": "Sunday on The Pine. The Co-op asked me to say they're limiting yeast, bleach, and soup, and to thank you for not being dramatic. I am being dramatic. I'm a DJ.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 7.0
+    },
+    {
+      "id": "02",
+      "speaker": "chip",
+      "text": "Hard freeze. Minus four overnight at the lake. Pipes. Pets. Decorative ice became real overnight: it did not, except where it did.",
+      "voice_note": "Even, NOAA-adjacent, more interested in water than people.",
+      "duration": 6.0
+    }
+  ]
+}

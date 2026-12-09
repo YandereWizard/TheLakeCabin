@@ -1,0 +1,66 @@
+{
+  "id": "d2_morning_wxmn",
+  "station": "WXMN",
+  "day": 2,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "mike",
+      "text": "Mornin' Mike, 92-3 The Pine. Friday. If you're going to the fire hall supper, they want you at six, not six-forty-five with a story. Lina has already judged you.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 6.2
+    },
+    {
+      "id": "02",
+      "speaker": "lina",
+      "text": "I have a list.",
+      "voice_note": "Close to the mic, dry, younger, not performing.",
+      "duration": 1.5
+    },
+    {
+      "id": "03",
+      "speaker": "mike",
+      "text": "Chip says the freeze is no longer 'outlook.' It's walking this way in work boots. Get the pipes a blanket if you are the kind of person who has pipes.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 6.0
+    },
+    {
+      "id": "04",
+      "speaker": "chip",
+      "text": "Morning. Nineteen in Holt at six. Wind fifteen. Black Spruce: edge ice an inch on the west, still garbage in the middle. Do not. High today twenty-five.",
+      "voice_note": "Even, NOAA-adjacent, more interested in water than people.",
+      "duration": 6.4
+    },
+    {
+      "id": "05",
+      "speaker": "mike",
+      "text": "Wire: CDC bumped that overseas thing to a travel advisory for two countries. Screening at the big airports. Diane will say it with the grown-up voice at noon.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 6.2
+    },
+    {
+      "id": "06",
+      "speaker": "ad_spot",
+      "text": "Northern Lights Cafe. Coffee that has met a farm. Pancake supper tonight, fire hall, seven dollars. We will run out of sausage if you all pretend you weren't coming.",
+      "voice_note": "Slightly too cheerful, small-market bright.",
+      "duration": 5.8
+    },
+    {
+      "id": "07",
+      "speaker": "mike",
+      "text": "[instrumental: steel guitar, warm, slightly too long]",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 3.8
+    },
+    {
+      "id": "08",
+      "speaker": "mike",
+      "text": "92-3 The Pine. If you're out on Black Spruce doing something Chip told you not to, at least take a rope. This is Mike.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 5.0
+    }
+  ]
+}

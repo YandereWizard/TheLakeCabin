@@ -1,0 +1,24 @@
+{
+  "id": "d1_evening_wlke",
+  "station": "WLKE",
+  "day": 1,
+  "slots": [
+    "evening"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "diane",
+      "text": "Northland News at six. Diane Hart. The overseas illness has a name in three languages and none of them are helpful. Two charter flights from Europe diverted for screening in New York. Minnesota: no local cases, no local panic, wash your hands like your aunt is watching.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 8.2
+    },
+    {
+      "id": "02",
+      "speaker": "diane",
+      "text": "Holt City Council approved the plow contract. The cafe supper is still on. The lake does not care about any of this. Good night from 94-7.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 5.2
+    }
+  ]
+}

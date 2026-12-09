@@ -1,0 +1,80 @@
+{
+  "id": "d1_morning_wxmn",
+  "station": "WXMN",
+  "day": 1,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "mike",
+      "text": "You're up with Mornin' Mike on 92-3 The Pine, coming to you from a double-wide of a studio on Main in Holt, where the coffee is already on its second life and so am I.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 6.2
+    },
+    {
+      "id": "02",
+      "speaker": "mike",
+      "text": "Thursday. Deer rifles are still in the truck more than in the woods, which tells me the wind's got an opinion. Stick around — Chip's got your lake temps, Lina's got your farm report, and I've got a record that still thinks it's 1978.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 7.4
+    },
+    {
+      "id": "03",
+      "speaker": "lina",
+      "text": "Farm report's in your headphones, Mike. And you left the lid off the cream.",
+      "voice_note": "Close to the mic, dry, younger, not performing.",
+      "duration": 3.8
+    },
+    {
+      "id": "04",
+      "speaker": "mike",
+      "text": "That's called flavor, Lina. All right, Holt: Co-op's got a notice — propane's running on schedule. Northern Lights Cafe is doing the pancake supper Friday for the fire hall, seven bucks a head.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 6.8
+    },
+    {
+      "id": "05",
+      "speaker": "ad_spot",
+      "text": "Holt's Bait and Tackle on County 4. Shiners, twisters, and a free county map if you pretend you're going to use it. If it's in the lake, it's on our wall. Except the old boot. That's Steve's.",
+      "voice_note": "Slightly too cheerful, small-market bright.",
+      "duration": 6.0
+    },
+    {
+      "id": "06",
+      "speaker": "mike",
+      "text": "You're a poet, Steve. Here's a fiddle that doesn't ask anything of you.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 3.6
+    },
+    {
+      "id": "07",
+      "speaker": "mike",
+      "text": "[instrumental: a short fiddle-and-guitar waltz, slightly worn vinyl]",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 4.0
+    },
+    {
+      "id": "08",
+      "speaker": "chip",
+      "text": "Chip Novak with your Northland weather. Overnight low twenty-two in Holt, twenty at the lake if you're actually listening from a dock, which you shouldn't be. Black Spruce is still open in the middle. Edge ice is decorative. Do not test it.",
+      "voice_note": "Even, NOAA-adjacent, more interested in water than people.",
+      "duration": 8.0
+    },
+    {
+      "id": "09",
+      "speaker": "mike",
+      "text": "Decorative. That's the meanest thing you've said all month and I respect it. Quick wire: health folks overseas are watching a flu they don't like the look of. Airports are doing the extra questions. It's a long way from County Road 16.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 7.5
+    },
+    {
+      "id": "10",
+      "speaker": "mike",
+      "text": "If you're headed into Duluth for parts, leave a little early. This is Mike. The coffee is not.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 4.2
+    }
+  ]
+}

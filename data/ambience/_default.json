@@ -1,0 +1,29 @@
+{
+	"room": "_default",
+	"slots": {
+		"morning": {
+			"loops": ["cabin_tone"],
+			"oneshots": ["creaks"]
+		},
+		"afternoon": {
+			"loops": ["cabin_tone"],
+			"oneshots": ["creaks"]
+		},
+		"evening": {
+			"loops": ["cabin_tone", "wind_night"],
+			"oneshots": ["creaks"]
+		},
+		"night": {
+			"loops": ["cabin_tone", "wind_night"],
+			"oneshots": ["creaks"]
+		},
+		"late": {
+			"loops": ["cabin_tone", "wind_late"],
+			"oneshots": ["creaks", "board_rattle"]
+		},
+		"default": {
+			"loops": ["cabin_tone"],
+			"oneshots": ["creaks"]
+		}
+	}
+}

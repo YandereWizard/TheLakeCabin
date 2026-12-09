@@ -1,0 +1,20 @@
+{
+  "id": "d1_morning_noaa",
+  "station": "NOAA",
+  "day": 1,
+  "slots": [
+    "morning",
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "chip",
+      "text": "Northland weather radio. Novak. Holt and Black Spruce. Today: cloudy, high near thirty-two. Wind five to ten from the northwest. Tonight: twenty-two. Freeze watch possible Tuesday. Recreational ice: none.",
+      "voice_note": "Even, NOAA-adjacent, more interested in water than people.",
+      "duration": 8.0
+    }
+  ]
+}

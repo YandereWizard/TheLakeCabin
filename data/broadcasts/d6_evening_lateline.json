@@ -1,0 +1,24 @@
+{
+  "id": "d6_evening_lateline",
+  "station": "LATELINE",
+  "day": 6,
+  "slots": [
+    "evening"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "ruth",
+      "text": "She stopped answering at two. I'm sure it's a meeting. I'm sure.",
+      "voice_note": "Tight, worried, trying not to be.",
+      "duration": 4.2
+    },
+    {
+      "id": "02",
+      "speaker": "roy",
+      "text": "We are not yelling about the army. We are talking about your neighbor. If you cannot do that, the music can.",
+      "voice_note": "Tired tenor, night coffee, lets silence sit.",
+      "duration": 5.0
+    }
+  ]
+}

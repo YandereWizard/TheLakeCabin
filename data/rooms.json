@@ -1,0 +1,147 @@
+{
+  "living_room": {
+    "display_name": "Living Room",
+    "art_id": "living_room",
+    "panorama": [
+      2781,
+      1152
+    ],
+    "actions": {
+      "kitchen_doorway": {
+        "type": "goto",
+        "target": "kitchen",
+        "label": "Kitchen"
+      },
+      "radio": {
+        "type": "closeup",
+        "target": "radio",
+        "label": "Radio"
+      },
+      "window": {
+        "type": "examine",
+        "label": "Lake window"
+      },
+      "armchair": {
+        "type": "sleep",
+        "label": "Armchair"
+      },
+      "wood_stove": {
+        "type": "examine",
+        "label": "Wood stove"
+      },
+      "front_door": {
+        "type": "examine",
+        "label": "Front door"
+      },
+      "tv": {
+        "type": "examine",
+        "label": "Television"
+      },
+      "couch": {
+        "type": "examine",
+        "label": "Couch"
+      },
+      "bookshelf": {
+        "type": "examine",
+        "label": "Bookshelf"
+      },
+      "first_aid_kit": {
+        "type": "examine",
+        "label": "First aid"
+      },
+      "firewood": {
+        "type": "examine",
+        "label": "Firewood"
+      },
+      "side_table": {
+        "type": "examine",
+        "label": "Side table"
+      },
+      "lantern_table": {
+        "type": "examine",
+        "label": "Lantern"
+      },
+      "coat_hooks": {
+        "type": "examine",
+        "label": "Coats"
+      },
+      "gun_rack": {
+        "type": "examine",
+        "label": "Gun rack"
+      },
+      "tv_stand": {
+        "type": "examine",
+        "label": "TV stand"
+      },
+      "stove_pipe": {
+        "type": "examine",
+        "label": "Stove pipe"
+      },
+      "wall_lantern": {
+        "type": "examine",
+        "label": "Wall lantern"
+      }
+    }
+  },
+  "kitchen": {
+    "display_name": "Kitchen",
+    "art_id": "kitchen",
+    "panorama": [
+      2781,
+      1152
+    ],
+    "actions": {
+      "living_room_doorway": {
+        "type": "goto",
+        "target": "living_room",
+        "label": "Living room"
+      },
+      "range_stove": {
+        "type": "closeup",
+        "target": "cooking",
+        "label": "Stove"
+      },
+      "skillet": {
+        "type": "closeup",
+        "target": "cooking",
+        "label": "Skillet"
+      },
+      "porch_door": {
+        "type": "examine",
+        "label": "Back porch"
+      },
+      "sink": {
+        "type": "examine",
+        "label": "Sink"
+      },
+      "window": {
+        "type": "examine",
+        "label": "Woods window"
+      },
+      "pantry": {
+        "type": "examine",
+        "label": "Pantry"
+      },
+      "first_aid_kit": {
+        "type": "examine",
+        "label": "First aid"
+      },
+      "lantern": {
+        "type": "examine",
+        "label": "Lantern"
+      },
+      "counter": {
+        "type": "examine",
+        "label": "Counter"
+      },
+      "hanging_pans": {
+        "type": "examine",
+        "label": "Pans"
+      },
+      "wall_lantern": {
+        "type": "examine",
+        "label": "Wall lantern"
+      }
+    }
+  }
+}

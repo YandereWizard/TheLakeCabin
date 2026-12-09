@@ -1,0 +1,31 @@
+{
+  "id": "d1_morning_wlke",
+  "station": "WLKE",
+  "day": 1,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "diane",
+      "text": "Northland News. I'm Diane Hart. It is Thursday, November, and the school board in Holt has tabled the gym roof until January, which is a sentence I have now read three winters in a row.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 6.5
+    },
+    {
+      "id": "02",
+      "speaker": "diane",
+      "text": "International: several countries are reporting a respiratory illness with unusual neurological symptoms. The CDC says the risk to the United States remains low. We will update you if that sentence changes.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 6.8
+    },
+    {
+      "id": "03",
+      "speaker": "diane",
+      "text": "On the lakes: DNR asks anglers to stop driving on anything that looks like ice and isn't. Holt's food shelf is taking turkey week donations at the Lutheran church until five. Diane Hart, 94-7.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 6.4
+    }
+  ]
+}
