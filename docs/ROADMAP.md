@@ -19,7 +19,7 @@ Priority is top-to-bottom. Do not start a lower band while the band above still 
 - README, PLAYTEST, design docs
 
 **Art:** labeled placeholders, filenames final.  
-**Audio:** generated static/sizzle/placeholder VO.
+**Audio:** synthesized CC0 ambience + cooking layers, buses + Settings sliders, placeholder VO.
 
 ---
 
@@ -90,7 +90,7 @@ Priority is top-to-bottom. Do not start a lower band while the band above still 
 
 - TTS or recorded VO per `audio/broadcasts/<id>/<line>.ogg`
 - Music beds licensed or original, diegetic
-- Mix pass: muffled radio, sizzle, lake, UI click
+- Mix pass on top of the slice beds (real VO sitting in the existing buses)
 - Accessibility: subtitle size, reduce flash, hold-to-pan option
 
 ---
@@ -99,7 +99,7 @@ Priority is top-to-bottom. Do not start a lower band while the band above still 
 
 **Exit:** Steam page truthful; no blocker bugs; 6h median first run.
 
-- Options menu (volume per bus, fullscreen)
+- Options: fullscreen / accessibility (volume per bus is in the slice)
 - Localization architecture (EN first; strings already in JSON)
 - Achievements mapped to hidden vars without spoiling
 - Trailer from in-engine + painted stills

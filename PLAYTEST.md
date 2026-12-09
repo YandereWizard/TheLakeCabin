@@ -82,3 +82,59 @@ Write down:
 4. Bugs with pan, fade, or drag-drop on the stove.
 
 Known gaps: placeholder VO (tones), HUD is functional not pretty, late-outbreak paintings from Day 8, no TV news, one save slot.
+
+---
+
+## 7. Audio (ambience + cooking)
+
+Do this on **headphones**. Volumes: Esc → **Settings** (also on the title screen). Sliders are Master, Music, Ambience, SFX, Radio, Voice. Quit and reopen — they should stick (`user://settings.json`).
+
+### Living room bed
+
+- Quiet cabin hum. Occasional wood **creak / settle** (not a loop you can hum).
+- **Wood stove** crackle. Pan toward the stove (right): it gets louder and sits more in the center/right. Pan toward the kitchen arch (left): quieter, pulled right.
+- Day: lake lapping and a few **birds** through the window; a **loon** now and then, far away.
+- Advance to **Night** (sleep, or wait slots): wind is stronger, insects/frogs, birds gone, loon rare. Once in a long while a very quiet **wrong** sound (do not expect it every minute).
+- Day 8+ **late** paintings: windier, no birds, boards rattle. (Skip if you are only doing Day 1.)
+
+**Fail if:** one obvious loop with no one-shots, stove volume ignores pan, or night still has daytime birds.
+
+### Room / time crossfade
+
+- Click into the **kitchen**. Cabin tone stays; stove crackle fades down; kitchen is a little thinner.
+- Come back. Stove returns without a hard cut.
+- Change a time slot (cook a meal, or sleep). Beds should **crossfade**, not click.
+
+Radio on, tuned to Mike: ambience should **duck a little** under the voice / subtitles, then come back.
+
+**Fail if:** hard cuts on room change, or ambience fights the radio.
+
+### Cooking
+
+- Open the stove close-up. Turn a burner from **off → on**: **knob click** + **gas whoosh**.
+- Drop **eggs** (crack), **bacon** (slap), anything else (plop).
+- Heat **low / medium / high** with food in the skillet: sizzle grows. High heat adds **crackles/pops**. Let it **burn**: harsher sizzle + smoke hiss.
+- Pot: low = simmer, high = boil.
+- **Plate up**: ceramic clink.
+- Step back to the **kitchen pan**: cooking is still there if you left food on a hot burner, but quieter. Walk to the **living room**: almost gone.
+
+**Fail if:** one generic sizzle at every heat, cooking is as loud from the couch as at the stove, or walking away dumps the ingredients back into inventory (food stays on the pan).
+
+### Spatial / mute check
+
+- Cooking close-up: loudest.
+- Kitchen viewpoint: present, not in your lap.
+- Living room: inaudible-ish.
+- Title screen: night-ish cabin bed, no cooking.
+
+---
+
+## 8. Smoke test (before you play)
+
+From the repo root, Godot 4.3 on `PATH`:
+
+```bash
+bash tools/run_smoke.sh
+```
+
+Expect `SMOKE PASS` and exit code 0. The script now also checks buses, ambience profiles, cooking proximity, and settings write.

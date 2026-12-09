@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://art/rooms/living_room_night.webp" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsPanel.tscn" id="3"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -61,6 +62,15 @@ text = "Continue"
 custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
 text = "New Game"
+
+[node name="Settings" type="Button" parent="Center/VBox"]
+custom_minimum_size = Vector2(260, 40)
+layout_mode = 2
+text = "Settings"
+
+[node name="SettingsPanel" parent="Center/VBox" instance=ExtResource("3")]
+layout_mode = 2
+visible = false
 
 [node name="Quit" type="Button" parent="Center/VBox"]
 custom_minimum_size = Vector2(260, 40)

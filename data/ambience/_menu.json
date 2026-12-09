@@ -1,0 +1,9 @@
+{
+	"room": "_menu",
+	"slots": {
+		"default": {
+			"loops": ["cabin_tone", "stove_crackle", "wind_night"],
+			"oneshots": ["creaks"]
+		}
+	}
+}

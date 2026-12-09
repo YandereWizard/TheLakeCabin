@@ -25,7 +25,7 @@ TheLakeCabin/
 │   ├── menu/main_menu.gd, pause_menu.gd
 │   ├── rooms/room_view.gd, hotspot.gd, pan_controller.gd
 │   ├── closeups/radio_closeup.gd, cooking_closeup.gd
-│   └── ui/hud.gd, inventory_bar.gd, subtitle_bar.gd
+│   └── ui/hud.gd, inventory_bar.gd, subtitle_bar.gd, settings_panel.gd
 ├── data/
 │   ├── rooms.json                 # connections, hotspot verbs
 │   ├── stations.json
@@ -33,7 +33,8 @@ TheLakeCabin/
 │   ├── items.json
 │   ├── recipes.json
 │   ├── examines.json
-│   └── broadcasts/*.json          # one file per program
+│   ├── broadcasts/*.json          # one file per program
+│   └── ambience/                  # layers.json + per-room room+slot maps
 ├── art/
 │   ├── rooms/                     # 2781×1152 WebP panoramas
 │   ├── closeups/                  # 1920×1080 WebP + radio_needle.png
@@ -44,10 +45,11 @@ TheLakeCabin/
 ├── docs/art/                      # STYLE_BIBLE.md, ART_MANIFEST.md
 ├── audio/
 │   ├── broadcasts/<id>/<line>.ogg # (optional drop-in)
-│   ├── sfx/
-│   └── ambient/
+│   ├── sfx/                       # UI + cooking/*.ogg
+│   ├── ambient/loops, oneshots
+│   └── CREDITS.md                 # CC0 / in-repo synthesis log
 ├── tests/SmokeTest.tscn, smoke_test.gd
-└── tools/generate_placeholders.py
+└── tools/generate_game_audio.py, run_smoke.sh
 ```
 
 Godot also writes `.godot/` (gitignored) and `<asset>.import` sidecars (committed after first import).
@@ -67,7 +69,8 @@ Registered in `project.godot` in this order. None of them are scenes with their 
 | `ResourceManager` | `scripts/autoload/resource_manager.gd` | Node | hunger, warmth, morale, clamps, meal application |
 | `StoryManager` | `scripts/autoload/story_manager.gd` | Node | flags, hidden vars, `add_hidden()` |
 | `BroadcastManager` | `scripts/autoload/broadcast_manager.gd` | Node | Load JSON, pick program for station+day+slot, advance lines |
-| `AudioManager` | `scripts/autoload/audio_manager.gd` | Node + child players | Buses, static, sizzle, placeholder VO, muffled swap |
+| `AudioManager` | `scripts/autoload/audio_manager.gd` | Node + child players | Buses, static, cooking layers, placeholder VO, muffled swap, volume settings |
+| `AmbienceManager` | `scripts/autoload/ambience_manager.gd` | Node + child players | Data-driven room+slot beds, crossfade, stove/window pan, one-shots |
 | `SaveManager` | `scripts/autoload/save_manager.gd` | Node | `user://save.json` |
 
 **EventBus signals (canonical):**
@@ -162,7 +165,8 @@ CookingCloseup (Control)
 | HUD.tscn | `Control` | hud.gd | Day, slot, three meters, weather word |
 | InventoryBar.tscn | `Control` | inventory_bar.gd | 8 slots; starts a drag |
 | SubtitleBar.tscn | `Control` | subtitle_bar.gd | Speaker name + line |
-| PauseMenu.tscn | `Control` | pause_menu.gd | ESC |
+| PauseMenu.tscn | `Control` | pause_menu.gd | ESC, Settings sliders |
+| SettingsPanel.tscn | `VBoxContainer` | settings_panel.gd | Master/Music/Ambience/SFX/Radio/Voice |
 
 ---
 
@@ -193,6 +197,12 @@ flowchart TD
 **Broadcasts:** JSON in `data/broadcasts/`. `BroadcastManager` indexes by `station`, `day`, `slots[]`. Missing ogg → wav → generated tone from speaker pitch.
 
 **Save payload:** version, day, slot, room, pan, inventory, resources, flags, hidden, object_state, radio `{on, freq}`, story extras. See `SaveManager`.
+
+**Settings payload** (`user://settings.json`, not the game save): `{ "version": 1, "buses": { Master, Music, Ambience, SFX, Radio, Voice } }` linear 0–1.
+
+### Ambience data (`data/ambience/`)
+
+`layers.json` defines loop streams, buses, optional hotspot spatial (`near_db` / `far_db` / `offscreen_db`), and one-shot pools with `min_s` / `max_s` / `chance`. Each `living_room.json` / `kitchen.json` maps `slots.morning|afternoon|evening|night|late` → `{ loops[], oneshots[] }`. `AmbienceManager` crossfades ~1.2s when room, slot, or late pass changes. Stove/Window internal buses carry `AudioEffectPanner` updated from hotspot screen X.
 
 ---
 
@@ -263,6 +273,7 @@ Mouse cursor textures: `art/cursors/arrow.png`, `hand.png`, `grab.png`.
 6. Return, open radio, tune 92.3, wait one line
 7. Sleep → day 2
 8. Save, mutate, load, assert
+9. Audio buses, ambience profile, cooking proximity, settings.json
 
 Exit code 0, no stderr errors. Launch:
 

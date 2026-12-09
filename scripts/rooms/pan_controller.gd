@@ -25,6 +25,8 @@ func overflow() -> float:
 func set_offset(x: float) -> void:
 	target_x = clampf(x, -overflow(), 0.0)
 	position.x = target_x
+	if GameState and GameState.current_room != "":
+		GameState.pan_offsets[GameState.current_room] = position.x
 
 
 func nudge(pixels: float) -> void:

@@ -50,6 +50,10 @@ audio/broadcasts/<broadcast_id>/<line_id>.ogg
 
 Scripts and voice notes: `data/broadcasts/` and `docs/FIRST_7_DAYS.md`.
 
+### Audio
+
+Ambience is data-driven (`data/ambience/*.json`): cabin tone, wood-stove crackle (panned toward the stove), window wind, day lake/birds, night insects, sparse late-night rattles. Cooking layers follow heat and food, and fall off when you leave the close-up. All new beds are in-repo CC0 Ogg files — see `audio/CREDITS.md`. Title screen and Pause have **Settings** volume sliders per bus.
+
 ---
 
 ## Headless smoke test
@@ -62,7 +66,7 @@ bash tools/run_smoke.sh
 godot --headless --path . res://tests/SmokeTest.tscn
 ```
 
-Expected: `SMOKE PASS`, exit code 0. The script: starts a new game, pans, goes to the kitchen, cooks eggs & bacon, tunes the radio, sleeps to Day 2, save/load.
+Expected: `SMOKE PASS`, exit code 0. The script: starts a new game, pans, goes to the kitchen, cooks eggs & bacon, tunes the radio, sleeps to Day 2, save/load, plus audio bus/ambience/cooking/settings checks.
 
 Screenshots (when the renderer can write frames) land in `screenshots/`.
 
@@ -92,10 +96,10 @@ Known art caveats (also in `docs/art/ART_MANIFEST.md`): panoramas were upscaled 
 docs/           GDD, layout, 7-day radio, systems, architecture, roadmap, cuts, decisions
 scenes/         Main menu, game director, room view, close-ups, HUD
 scripts/        Autoloads + gameplay
-data/           rooms, items, recipes, stations, speakers, broadcasts
+data/           rooms, items, recipes, stations, speakers, broadcasts, ambience
 art/            paintings, sprites, hotspot JSON
-audio/          sfx + optional per-line VO
+audio/          CC0 synthesized beds + cooking; optional per-line VO (`CREDITS.md`)
 tests/          headless smoke
 ```
 
-Save file: `user://save.json` (one slot).
+Save file: `user://save.json` (one slot). Volume: `user://settings.json`.

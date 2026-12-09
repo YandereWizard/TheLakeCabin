@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/menu/pause_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsPanel.tscn" id="2"]
 
 [node name="PauseMenu" type="Control"]
 process_mode = 3
@@ -25,7 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(320, 280)
+custom_minimum_size = Vector2(340, 300)
 layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center/Panel"]
@@ -44,3 +45,7 @@ theme_override_font_sizes/font_size = 14
 text = "The lake can wait."
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="SettingsPanel" parent="Center/Panel/VBox" instance=ExtResource("2")]
+layout_mode = 2
+visible = false

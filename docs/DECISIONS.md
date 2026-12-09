@@ -74,7 +74,8 @@ Out of slice. When added: still image + subtitle news, same broadcast manager, n
 Human direction first. Capture later likely **OpenRouter TTS** per `voice_note`. Code looks for ogg, then wav, then procedural placeholder. Do not block content on VO.
 
 ### D020 — Audio buses
-Master, Radio, RadioMuffled (low-pass), SFX, Ambient. Close-up uses Radio; in-world uses RadioMuffled.
+**Player-facing:** Master, Music, Ambience, SFX, Radio, Voice — each has a Settings slider saved to `user://settings.json`.  
+**Internal:** RadioMuffled and VoiceMuffled (LPF, send to Radio/Voice), Stove and Window (panners, send to Ambience). Ambience has a compressor sidechained from Voice, plus a light code duck while subtitles are up. Close-up radio uses Radio+Voice; in-world uses the muffled sends.
 
 ### D021 — Headless proof
 `godot --headless --path . res://tests/SmokeTest.tscn` must exit 0 after: start, pan, kitchen, cook, radio, sleep, save/load.
@@ -108,3 +109,9 @@ Painted night range has no burner glow. Slice adds a cheap pulsing orange `Polyg
 
 ### D031 — Art caveats (do not hide)
 Panoramas upscaled from 1280px (soft). Late boards are procedural; clutter not in yet. No generator close-up.
+
+### D032 — Ambience and cooking audio (playtest pass)
+Beds and cooking layers are **synthesized in-repo** (`tools/generate_game_audio.py` → `.ogg`, CC0). No third-party samples in this pass; provenance in `audio/CREDITS.md`. Data: `data/ambience/*.json` maps room+slot (and `late`) to loop layers + randomized one-shot timers. Crossfade ~1.2s on room/slot change. Wood-stove and window layers pan by hotspot screen position. Cooking sizzle/simmer/burn scale with heat and food; proximity: close-up full, kitchen pan quieter, other rooms almost silent. Food **stays on the burner** if you step back.
+
+### D033 — Settings
+Volume sliders live on the title screen and in Pause. Changing a slider writes `user://settings.json` immediately. Not part of the game save.

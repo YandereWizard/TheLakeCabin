@@ -28,6 +28,8 @@ var _vis_stamp: String = ""
 var hotspots: Dictionary = {}
 var scale_img: Vector2 = Vector2.ONE
 var zone_nodes: Dictionary = {}
+var _prev_skillet_heat: int = 0
+var _prev_pot_heat: int = 0
 
 
 func _ready() -> void:
@@ -43,8 +45,8 @@ func _ready() -> void:
 	heat_pot.max_value = 3
 	heat_pot.step = 1
 	heat_pot.value = 0
-	heat_skillet.value_changed.connect(func(_v): _update_heat_labels())
-	heat_pot.value_changed.connect(func(_v): _update_heat_labels())
+	heat_skillet.value_changed.connect(_on_skillet_heat)
+	heat_pot.value_changed.connect(_on_pot_heat)
 	plate_btn.pressed.connect(_on_plate_pressed)
 	back_btn.pressed.connect(close)
 	ghost.visible = false
@@ -116,12 +118,11 @@ func open_view() -> void:
 func close() -> void:
 	if not visible:
 		return
-	_return_loose_ingredients()
 	dragging_id = ""
 	ghost.visible = false
 	visible = false
 	GameState.closeup = ""
-	AudioManager.set_sizzle(false)
+	_sync_cooking_audio()
 	EventBus.closeup_closed.emit("cooking")
 	closed.emit()
 
@@ -137,20 +138,55 @@ func _return_loose_ingredients() -> void:
 
 
 func _process(delta: float) -> void:
-	if not visible:
-		return
 	_cook_station(skillet, int(heat_skillet.value), delta)
 	_cook_station(pot, int(heat_pot.value), delta)
-	var heat := 0
-	if skillet.size():
-		heat = max(heat, int(heat_skillet.value))
-	if pot.size():
-		heat = max(heat, int(heat_pot.value))
-	AudioManager.set_sizzle(heat > 0, heat)
+	_sync_cooking_audio()
+	if not visible:
+		return
 	if dragging_id != "":
 		ghost.global_position = get_global_mouse_position() - ghost.size * 0.5
 	_refresh_food_visuals()
 	_update_status()
+
+
+func _sync_cooking_audio() -> void:
+	var sk_burn := false
+	for rec in skillet:
+		if _doneness(rec) == "burnt":
+			sk_burn = true
+	var pot_burn := false
+	for rec in pot:
+		if _doneness(rec) == "burnt":
+			pot_burn = true
+	AudioManager.set_cooking(
+		int(heat_skillet.value),
+		skillet.size() > 0,
+		sk_burn,
+		int(heat_pot.value),
+		pot.size() > 0,
+		pot_burn
+	)
+
+
+func _on_skillet_heat(v: float) -> void:
+	_update_heat_labels()
+	_ignite_if_needed("_prev_skillet_heat", int(v))
+
+
+func _on_pot_heat(v: float) -> void:
+	_update_heat_labels()
+	_ignite_if_needed("_prev_pot_heat", int(v))
+
+
+func _ignite_if_needed(prev_key: String, heat: int) -> void:
+	var prev: int = int(get(prev_key))
+	if heat == prev:
+		return
+	if visible:
+		AudioManager.play_cook_sfx("knob_click", -6.0)
+		if prev == 0 and heat > 0:
+			AudioManager.play_cook_sfx("gas_whoosh", -4.0)
+	set(prev_key, heat)
 
 
 func _cook_station(station: Array, heat: int, delta: float) -> void:
@@ -252,9 +288,10 @@ func _add_to(station_name: String, item_id: String) -> bool:
 		skillet.append(rec)
 	else:
 		pot.append(rec)
-	AudioManager.play_sfx("ui_click")
+	AudioManager.play_ingredient_drop(item_id)
 	_vis_stamp = ""
 	_rebuild_strip()
+	_sync_cooking_audio()
 	return true
 
 
@@ -305,7 +342,7 @@ func _on_plate_pressed() -> void:
 		pot.clear()
 	plate = used.duplicate(true)
 	last_result = {"id": match_id, "quality": quality}
-	AudioManager.play_sfx("plate")
+	AudioManager.play_cook_sfx("plate_clink", -3.0)
 	var qlabel := "good"
 	if quality == "burnt":
 		qlabel = "burnt"

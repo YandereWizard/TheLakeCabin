@@ -1,0 +1,25 @@
+{
+	"room": "kitchen",
+	"slots": {
+		"morning": {
+			"loops": ["cabin_tone", "wind_day", "lake"],
+			"oneshots": ["creaks", "birds"]
+		},
+		"afternoon": {
+			"loops": ["cabin_tone", "wind_day", "lake"],
+			"oneshots": ["creaks", "birds"]
+		},
+		"evening": {
+			"loops": ["cabin_tone", "wind_night"],
+			"oneshots": ["creaks"]
+		},
+		"night": {
+			"loops": ["cabin_tone", "wind_night", "insects"],
+			"oneshots": ["creaks", "loon_rare"]
+		},
+		"late": {
+			"loops": ["cabin_tone", "wind_late"],
+			"oneshots": ["creaks", "board_rattle"]
+		}
+	}
+}

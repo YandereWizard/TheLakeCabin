@@ -5,6 +5,9 @@ signal quit_to_menu
 
 @onready var panel: VBoxContainer = $Center/Panel/VBox
 @onready var status: Label = $Center/Panel/VBox/Status
+@onready var settings_panel: VBoxContainer = $Center/Panel/VBox/SettingsPanel
+
+var _settings_open: bool = false
 
 
 func _ready() -> void:
@@ -15,8 +18,12 @@ func _ready() -> void:
 	_add_btn("Resume", _resume)
 	_add_btn("Save", _save)
 	_add_btn("Load", _load)
+	_add_btn("Settings", _toggle_settings)
 	_add_btn("Main Menu", _menu)
 	_add_btn("Quit", _quit)
+	if settings_panel:
+		settings_panel.visible = false
+		panel.move_child(settings_panel, panel.get_child_count() - 1)
 	EventBus.game_saved.connect(func(): status.text = "Saved to the cabin ledger.")
 
 
@@ -37,7 +44,20 @@ func _add_btn(caption: String, cb: Callable) -> void:
 func open_menu() -> void:
 	visible = true
 	status.text = "The lake can wait."
+	_settings_open = false
+	if settings_panel:
+		settings_panel.visible = false
+		settings_panel.refresh()
 	get_tree().paused = true
+
+
+func _toggle_settings() -> void:
+	_settings_open = not _settings_open
+	if settings_panel:
+		settings_panel.visible = _settings_open
+		if _settings_open:
+			settings_panel.refresh()
+	status.text = "Volume is remembered on this machine." if _settings_open else "The lake can wait."
 
 
 func _resume() -> void:

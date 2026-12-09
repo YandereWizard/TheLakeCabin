@@ -50,10 +50,31 @@ func _run() -> void:
 	else:
 		_ok("start in living room")
 
+	_check_buses()
+	_check_audio_files()
+	var amb0: Dictionary = AmbienceManager.debug_snapshot()
+	if str(amb0.get("room", "")) != "living_room":
+		_fail("ambience room %s" % str(amb0.get("room", "")))
+	elif not "cabin_tone" in amb0.get("loops", []) or not "stove_crackle" in amb0.get("loops", []):
+		_fail("living room missing cabin/stove loops: %s" % str(amb0.get("loops", [])))
+	else:
+		_ok("ambience living_room %s" % str(amb0.get("loops", [])))
+	var pan_before := float(amb0.get("stove_screen_x", 0.0))
+	var stereo_before := float(amb0.get("stove_pan", 0.0))
 	if game.room_view:
-		game.room_view.nudge_pan(220)
+		game.room_view.nudge_pan(400)
+		await get_tree().process_frame
 		await get_tree().process_frame
 		_ok("pan")
+		var amb_pan: Dictionary = AmbienceManager.debug_snapshot()
+		var pan_after := float(amb_pan.get("stove_screen_x", pan_before))
+		var stereo_after := float(amb_pan.get("stove_pan", stereo_before))
+		if is_equal_approx(pan_after, pan_before) and is_equal_approx(stereo_after, stereo_before):
+			_fail("stove spatial did not move (x=%.1f pan=%.3f offset=%.1f)" % [
+				pan_before, stereo_before, float(amb_pan.get("pan_offset", 0.0))
+			])
+		else:
+			_ok("stove spatial x %.1f -> %.1f pan %.2f -> %.2f" % [pan_before, pan_after, stereo_before, stereo_after])
 		await _snap("02_living_room_pan")
 	else:
 		_fail("room_view missing")
@@ -75,6 +96,39 @@ func _run() -> void:
 		_fail("cooking closeup not visible")
 	var before_hunger := ResourceManager.hunger
 	game.cooking_closeup.smoke_cook("eggs_and_bacon")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var mix_close := AudioManager.cooking_mix
+	var prox_close := AudioManager.cooking_proximity
+	if mix_close <= 0.02:
+		_fail("cooking mix silent in closeup (%.3f)" % mix_close)
+	elif prox_close < 0.9:
+		_fail("cooking proximity in closeup %.3f" % prox_close)
+	else:
+		_ok("cooking closeup mix=%.3f prox=%.2f" % [mix_close, prox_close])
+	game.cooking_closeup.close()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var mix_kitchen := AudioManager.cooking_mix
+	var prox_kitchen := AudioManager.cooking_proximity
+	if prox_kitchen >= prox_close * 0.9:
+		_fail("kitchen proximity not quieter than closeup (%.3f vs %.3f)" % [prox_kitchen, prox_close])
+	elif mix_kitchen <= 0.0:
+		_fail("kitchen cooking mix died after stepping back")
+	else:
+		_ok("cooking kitchen mix=%.3f prox=%.2f" % [mix_kitchen, prox_kitchen])
+	await game.goto_room("living_room")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var mix_living := AudioManager.cooking_mix
+	var prox_living := AudioManager.cooking_proximity
+	if prox_living >= prox_kitchen:
+		_fail("living-room cooking not quieter than kitchen (%.3f vs %.3f)" % [prox_living, prox_kitchen])
+	else:
+		_ok("cooking living mix=%.3f prox=%.2f" % [mix_living, prox_living])
+	await game.goto_room("kitchen")
+	game.open_closeup("cooking")
+	await get_tree().process_frame
 	var result: Dictionary = game.cooking_closeup.force_finish_current()
 	if str(result.get("id", "")) != "eggs_and_bacon":
 		_fail("cook result %s" % str(result))
@@ -162,17 +216,71 @@ func _run() -> void:
 		else:
 			_fail("missing art %s" % p)
 	_ok("art files present")
+
+	print("SMOKE: audio settings / night")
+	AudioManager.set_bus_linear("SFX", 0.42)
+	if not FileAccess.file_exists(AudioManager.SETTINGS_PATH):
+		_fail("user://settings.json missing")
+	else:
+		_ok("settings file written")
+	AudioManager.set_bus_linear("SFX", 1.0)
+	var saved_slot := TimeManager.slot
+	TimeManager.slot = TimeManager.Slot.NIGHT
+	EventBus.time_changed.emit(TimeManager.day, TimeManager.slot)
+	for i in 4:
+		await get_tree().process_frame
+	var night: Dictionary = AmbienceManager.debug_snapshot()
+	if str(night.get("slot", "")) != "night":
+		_fail("night ambience slot %s" % str(night.get("slot", "")))
+	elif not "insects" in night.get("loops", []) and not "wind_night" in night.get("loops", []):
+		_fail("night loops %s" % str(night.get("loops", [])))
+	else:
+		_ok("night ambience %s" % str(night.get("loops", [])))
+	TimeManager.slot = saved_slot
+	EventBus.time_changed.emit(TimeManager.day, TimeManager.slot)
 	if game:
 		game.queue_free()
 		game = null
 		await get_tree().process_frame
 		await get_tree().process_frame
 	AudioManager.silence()
-	for i in 5:
+	AmbienceManager.silence()
+	for i in 8:
 		await get_tree().process_frame
 	AudioManager.shutdown()
-	for i in 3:
+	AmbienceManager.shutdown()
+	for i in 8:
 		await get_tree().process_frame
+
+
+func _check_buses() -> void:
+	for bus in ["Master", "Music", "Ambience", "SFX", "Radio", "Voice", "RadioMuffled", "VoiceMuffled", "Stove", "Window"]:
+		if AudioServer.get_bus_index(bus) < 0:
+			_fail("missing bus %s" % bus)
+	_ok("audio buses present")
+
+
+func _check_audio_files() -> void:
+	for p in [
+		"res://audio/ambient/loops/cabin_tone.ogg",
+		"res://audio/ambient/loops/stove_crackle.ogg",
+		"res://audio/ambient/loops/wind_night.ogg",
+		"res://audio/ambient/loops/lake_lapping.ogg",
+		"res://audio/ambient/loops/night_insects.ogg",
+		"res://audio/sfx/cooking/sizzle.ogg",
+		"res://audio/sfx/cooking/sizzle_burn.ogg",
+		"res://audio/sfx/cooking/pot_boil.ogg",
+		"res://audio/sfx/cooking/knob_click.ogg",
+		"res://audio/sfx/cooking/gas_whoosh.ogg",
+		"res://audio/sfx/cooking/drop_egg.ogg",
+		"res://audio/sfx/cooking/plate_clink.ogg",
+		"res://data/ambience/layers.json",
+		"res://data/ambience/living_room.json",
+		"res://data/ambience/kitchen.json",
+	]:
+		if not (ResourceLoader.exists(p) or FileAccess.file_exists(p)):
+			_fail("missing audio %s" % p)
+	_ok("audio files present")
 
 
 func _snap(name: String) -> void:

@@ -25,6 +25,7 @@ ResourceManager="*res://scripts/autoload/resource_manager.gd"
 StoryManager="*res://scripts/autoload/story_manager.gd"
 BroadcastManager="*res://scripts/autoload/broadcast_manager.gd"
 AudioManager="*res://scripts/autoload/audio_manager.gd"
+AmbienceManager="*res://scripts/autoload/ambience_manager.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
 
 [debug]

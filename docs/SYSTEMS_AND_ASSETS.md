@@ -21,7 +21,8 @@ Everything the game *is*, and every file it still needs. Status: **slice** = in 
 | Cooking minigame | **slice** | Only minigame |
 | Story flags | **slice** | |
 | Save / load JSON | **slice** | `user://save.json` |
-| Audio manager | **slice** | Buses, placeholder VO |
+| Audio manager | **slice** | Buses, cooking layers, settings |
+| Ambience manager | **slice** | Room+slot JSON, crossfade, spatial stove/window |
 | Main menu + pause | **slice** | |
 | Journal | stub examine in slice | Full pages M2 |
 | Weather flag | stub string in slice | Drives copy/warmth M2 |
@@ -31,7 +32,7 @@ Everything the game *is*, and every file it still needs. Status: **slice** = in 
 | Ending resolver | data only | M5 |
 | Optional slot activities (fish, wood, walk) | cut as toys | M3 text actions |
 | Steam Cloud / achievements | 1.0 | |
-| Options / accessibility | 1.0 | volumes at least |
+| Options / accessibility | **slice** (volumes) | Settings sliders; fullscreen later |
 
 ---
 
@@ -137,35 +138,50 @@ Format: `{ "name": [x, y, w, h] }` in image pixels.
 
 Slice generates short wav stand-ins under the same tree so the pipeline is proven.
 
-### SFX (slice placeholders exist)
+### SFX
 
 | File | Use |
 | --- | --- |
 | `audio/sfx/static_loop.wav` | Off-station |
 | `audio/sfx/radio_click.wav` | Power / detent |
-| `audio/sfx/sizzle_loop.wav` | Occupied hot skillet/pot |
 | `audio/sfx/ui_click.wav` | UI |
 | `audio/sfx/ui_hover.wav` | Hotspot hover |
 | `audio/sfx/fade_soft.wav` | Room fade |
-| `audio/sfx/plate.wav` | Meal plated |
 | `audio/sfx/sleep.wav` | Day advance |
 | `audio/sfx/fridge.wav` | Toggle |
+| `audio/sfx/cooking/sizzle.ogg` | Occupied skillet, scaled by heat |
+| `audio/sfx/cooking/sizzle_burn.ogg` | Burnt skillet |
+| `audio/sfx/cooking/crackle_pops.ogg` | High-heat crackle layer |
+| `audio/sfx/cooking/smoke_hiss.ogg` | Burning / smoke |
+| `audio/sfx/cooking/pot_simmer.ogg` | Low pot |
+| `audio/sfx/cooking/pot_boil.ogg` | Rolling boil |
+| `audio/sfx/cooking/knob_click.ogg` | Burner detent |
+| `audio/sfx/cooking/gas_whoosh.ogg` | Ignite |
+| `audio/sfx/cooking/drop_egg.ogg` | Eggs onto pan |
+| `audio/sfx/cooking/drop_bacon.ogg` | Bacon slap |
+| `audio/sfx/cooking/drop_plop.ogg` | Other ingredients |
+| `audio/sfx/cooking/plate_clink.ogg` | Plate up |
 
-### Ambient (slice light / 1.0 real)
+### Ambient (synthesized CC0 oggs)
 
 | File | Use |
 | --- | --- |
-| `audio/ambient/lake_day.wav` | Living window |
-| `audio/ambient/cabin_night.wav` | Wood ticks, distant freeze |
-| `audio/ambient/fridge_hum.wav` | Kitchen |
+| `audio/ambient/loops/cabin_tone.ogg` | Quiet cabin hum |
+| `audio/ambient/loops/stove_crackle.ogg` | Living-room wood stove, spatially panned |
+| `audio/ambient/loops/wind_day.ogg` / `wind_night.ogg` | Window wind (night louder) |
+| `audio/ambient/loops/lake_lapping.ogg` | Day lake |
+| `audio/ambient/loops/night_insects.ogg` | Crickets / frogs |
+| `audio/ambient/oneshots/*.ogg` | Creaks, birds, loons, rattles, sparse unsettling |
+
+Provenance: `audio/CREDITS.md`. Maps: `data/ambience/*.json`.
 
 ### Music
 
-Diegetic beds described in broadcast scripts as subtitle `[instrumental: …]` until licensed/composed. Do not temp-in copyrighted country hits.
+Diegetic beds described in broadcast scripts as subtitle `[instrumental: …]` until licensed/composed. Do not temp-in copyrighted country hits. Music bus exists and has a slider; no bed yet.
 
 ### Buses
 
-Master → Radio, RadioMuffled (LPF), SFX, Ambient.
+Player: Master, Music, Ambience, SFX, Radio, Voice. Internal: RadioMuffled, VoiceMuffled, Stove, Window.
 
 ---
 
