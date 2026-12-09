@@ -1,0 +1,17 @@
+.godot/
+*.translation
+export/
+*.import.bak
+.DS_Store
+*~
+*.apk
+*.aab
+*.ipa
+*.exe
+*.pck
+*.zip
+*.x86_64
+__pycache__/
+*.pyc
+screenshots/
+*.tmp

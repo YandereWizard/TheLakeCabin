@@ -1,0 +1,24 @@
+{
+  "id": "d2_morning_wlke",
+  "station": "WLKE",
+  "day": 2,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "diane",
+      "text": "Northland News. Diane Hart. The CDC has issued a travel advisory for two European countries following a cluster of cases with fever, disorientation, and what one hospital called 'unhelpful walking.' That is a quote. I did not write it.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 8.0
+    },
+    {
+      "id": "02",
+      "speaker": "diane",
+      "text": "Risk to Minnesota: still called low. We are not low on caution. In Holt: the pancake supper proceeds. 53 south of town is glare ice in the shade until ten. I'm Diane Hart.",
+      "voice_note": "Mid alto, precise, county-fair serious.",
+      "duration": 6.4
+    }
+  ]
+}

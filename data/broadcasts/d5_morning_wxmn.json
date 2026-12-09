@@ -1,0 +1,24 @@
+{
+  "id": "d5_morning_wxmn",
+  "station": "WXMN",
+  "day": 5,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "mike",
+      "text": "Mornin'… Mike. Sorry. Lina's filling the hole with a look. Okay. The Pine. Chip first, because the rest of it is a pile.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 5.8
+    },
+    {
+      "id": "02",
+      "speaker": "eas",
+      "text": "This is a test of the emergency alert system. This is only a test.",
+      "voice_note": "Legal dead, not Hollywood. The two-tone lasts a half-second too long.",
+      "duration": 4.5
+    }
+  ]
+}

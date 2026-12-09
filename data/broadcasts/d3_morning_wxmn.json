@@ -1,0 +1,31 @@
+{
+  "id": "d3_morning_wxmn",
+  "station": "WXMN",
+  "day": 3,
+  "slots": [
+    "morning"
+  ],
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "mike",
+      "text": "Weekend Mike, 92-3. They want me to say the name of the thing and I keep saying 'the thing,' which is not journalism, Lina—",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 5.4
+    },
+    {
+      "id": "02",
+      "speaker": "lina",
+      "text": "Then read the line.",
+      "voice_note": "Close to the mic, dry, younger, not performing.",
+      "duration": 1.6
+    },
+    {
+      "id": "03",
+      "speaker": "mike",
+      "text": "West Coast hospitals have confirmed cases that did not just get off a plane. That's inland. That's a different animal. Here's a song. I need a second.",
+      "voice_note": "Warm baritone, slight gravel, coffee, smile in the vowels. Northern Minnesota. Not a caricature.",
+      "duration": 6.2
+    }
+  ]
+}

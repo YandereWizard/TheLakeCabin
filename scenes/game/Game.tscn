@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/game.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/RoomView.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/closeups/RadioCloseup.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/closeups/CookingCloseup.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InventoryBar.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SubtitleBar.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="RoomHost" type="Node2D" parent="World"]
+
+[node name="RoomView" parent="World/RoomHost" instance=ExtResource("2")]
+
+[node name="CloseupLayer" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="RadioCloseup" parent="CloseupLayer" instance=ExtResource("3")]
+
+[node name="CookingCloseup" parent="CloseupLayer" instance=ExtResource("4")]
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="HUD" parent="HUDLayer" instance=ExtResource("5")]
+
+[node name="InventoryBar" parent="HUDLayer" instance=ExtResource("6")]
+
+[node name="SubtitleBar" parent="HUDLayer" instance=ExtResource("7")]
+
+[node name="SleepButton" type="Button" parent="HUDLayer"]
+offset_left = 1100.0
+offset_top = 670.0
+offset_right = 1264.0
+offset_bottom = 706.0
+text = "Go to bed"
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 150
+
+[node name="PauseMenu" parent="PauseLayer" instance=ExtResource("8")]
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 200
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)

@@ -1,0 +1,50 @@
+{
+  "mike": {
+    "name": "Mornin' Mike",
+    "pitch": 180
+  },
+  "lina": {
+    "name": "Lina",
+    "pitch": 260
+  },
+  "diane": {
+    "name": "Diane Hart",
+    "pitch": 220
+  },
+  "chip": {
+    "name": "Chip Novak",
+    "pitch": 160
+  },
+  "roy": {
+    "name": "Roy Kessler",
+    "pitch": 140
+  },
+  "jan": {
+    "name": "Jan",
+    "pitch": 240
+  },
+  "tom": {
+    "name": "Tom",
+    "pitch": 130
+  },
+  "ruth": {
+    "name": "Ruth",
+    "pitch": 210
+  },
+  "ad_spot": {
+    "name": "Ad",
+    "pitch": 300
+  },
+  "eas": {
+    "name": "EAS",
+    "pitch": 880
+  },
+  "national": {
+    "name": "Network",
+    "pitch": 190
+  },
+  "announcer": {
+    "name": "Station ID",
+    "pitch": 170
+  }
+}

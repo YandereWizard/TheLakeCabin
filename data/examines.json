@@ -1,0 +1,98 @@
+{
+  "living_room/window": {
+    "default": "Black Spruce Lake, the color of dishwater steel. The dock is a dark line.",
+    "day:1": "Grey water. A few ducks that haven't read the forecast.",
+    "day:2": "Fewer birds. The edge of the lake looks sugared.",
+    "day:5": "The birds that were on the pane yesterday are not.",
+    "day:7": "A skin of ice. It looks walkable. Chip would hate you for thinking it."
+  },
+  "living_room/radio": {
+    "default": "Wood cabinet, analog needle, two honest knobs. Company."
+  },
+  "living_room/wood_stove": {
+    "default": "Cast iron. It will matter more next week."
+  },
+  "living_room/front_door": {
+    "default": "The yard and the road to Holt. Not in this build. You can still go to bed."
+  },
+  "living_room/armchair": {
+    "default": "Worn. If it's late enough, you can sleep here."
+  },
+  "living_room/tv": {
+    "default": "A CRT with a dark glass. Snow later. Not tonight's job."
+  },
+  "living_room/couch": {
+    "default": "Leather that remembers other winters."
+  },
+  "living_room/bookshelf": {
+    "default": "Manuals, a hymnal, canned knowledge."
+  },
+  "living_room/first_aid_kit": {
+    "default": "Red box. You hope it stays decorative."
+  },
+  "living_room/firewood": {
+    "default": "A stack with an opinion about January."
+  },
+  "living_room/kitchen_doorway": {
+    "default": "The kitchen. Coffee lives there."
+  },
+  "living_room/coat_hooks": {
+    "default": "Your coat. Boots below, drying from a life you just stepped out of."
+  },
+  "living_room/gun_rack": {
+    "default": "You don't need it for this story. That's the point."
+  },
+  "living_room/lantern_table": {
+    "default": "A lantern that still believes in evenings."
+  },
+  "living_room/side_table": {
+    "default": "The radio's furniture. Don't move it."
+  },
+  "living_room/wall_lantern": {
+    "default": "A small warm lie against the logs."
+  },
+  "living_room/stove_pipe": {
+    "default": "Black pipe into the beams. It ticks when it's working."
+  },
+  "living_room/tv_stand": {
+    "default": "Scratched wood. Magazines nobody will update."
+  },
+  "kitchen/range_stove": {
+    "default": "White enamel, four burners. This is how you stay a person."
+  },
+  "kitchen/skillet": {
+    "default": "Cast iron. It wants something."
+  },
+  "kitchen/sink": {
+    "default": "Well water. For coffee it is implied."
+  },
+  "kitchen/window": {
+    "default": "Pines packed like a crowd that isn't talking.",
+    "day:2": "The treeline is a darker green today.",
+    "day:5": "No birds on the feeder you don't have."
+  },
+  "kitchen/pantry": {
+    "default": "Cans with dates you checked twice."
+  },
+  "kitchen/porch_door": {
+    "default": "Generator country. Not a minigame. Just a door you aren't opening yet."
+  },
+  "kitchen/living_room_doorway": {
+    "default": "Back to the lake window and the radio."
+  },
+  "kitchen/first_aid_kit": {
+    "default": "Another red box. Redundancy is a love language."
+  },
+  "kitchen/lantern": {
+    "default": "The kitchen's private sun."
+  },
+  "kitchen/counter": {
+    "default": "Knife marks from someone who cooked like they meant it."
+  },
+  "kitchen/hanging_pans": {
+    "default": "They knock in a wind you shouldn't feel indoors."
+  },
+  "kitchen/wall_lantern": {
+    "default": "Warm iron, cold logs."
+  }
+}

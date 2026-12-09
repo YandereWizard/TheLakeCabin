@@ -1,0 +1,46 @@
+{
+  "stations": [
+    {
+      "id": "EAS",
+      "freq": 88.5,
+      "window": 0.16,
+      "name": "88.5 National / EAS"
+    },
+    {
+      "id": "WXMN",
+      "freq": 92.3,
+      "window": 0.18,
+      "name": "92.3 The Pine"
+    },
+    {
+      "id": "WLKE",
+      "freq": 94.7,
+      "window": 0.16,
+      "name": "94.7 Northland News"
+    },
+    {
+      "id": "NOAA",
+      "freq": 97.1,
+      "window": 0.14,
+      "name": "97.1 Weather"
+    },
+    {
+      "id": "KWLT",
+      "freq": 101.5,
+      "window": 0.16,
+      "name": "101.5 The Holt"
+    },
+    {
+      "id": "LATELINE",
+      "freq": 103.9,
+      "window": 0.16,
+      "name": "103.9 Late Line"
+    },
+    {
+      "id": "SKIP",
+      "freq": 107.1,
+      "window": 0.12,
+      "name": "107.1"
+    }
+  ]
+}
